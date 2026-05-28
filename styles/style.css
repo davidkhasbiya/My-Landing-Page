@@ -1,0 +1,205 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.navbar-container {
+    width: 100%;
+    max-width: 1200px;
+    padding-block: 1rem;
+    margin-inline: auto;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 9999;
+}
+
+.nav-list ul {
+    padding-left: 0;
+    display: flex;
+    justify-content: center;
+    gap: 2rem 1rem;
+}
+
+.nav-list li {
+    list-style-type: none;
+}
+
+.nav-list li a {
+    padding: 0.5rem 1.5rem;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: black;
+}
+
+.nav-list li a:hover {
+    background-color: #425c90;
+    color: white;
+}
+
+main {
+    flex: 1;
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding: 2rem 4rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.content {
+    flex: 2;
+    /* Memberikan 2 bagian ruang untuk gambar */
+    display: flex;
+    align-items: center;
+}
+
+.content-description {
+    flex: 1 1;
+}
+
+.content-description h3 {
+    font-size: 3rem;
+    margin-block: 1rem;
+}
+
+.content-description p {
+    font-size: 1.2rem;
+    line-height: 1.7rem;
+    max-width: 600px;
+    /* Agar teks tidak terlalu melar ke samping */
+}
+
+.content-description button {
+    padding: 0.8rem 2.5rem;
+    border: 3px solid transparent;
+    border-radius: 999px;
+    margin-block-start: 1rem;
+    background-color: #2d3e50;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 1rem;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+}
+
+.content-description button:hover {
+    border: 3px solid #2d3e50;
+    background-color: transparent;
+    color: #2d3e50;
+}
+
+aside {
+    flex: 1;
+    /* Memberikan 1 bagian ruang untuk gambar */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+aside .content-image {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.content-image img {
+    width: 300px;
+    max-width: 350px;
+    /* Batas lebar maksimal agar tidak terlalu besar */
+    height: auto;
+    /* Tinggi otomatis agar proporsional */
+    border-radius: 20px;
+    /* Opsional: agar sudut gambar lebih halus */
+    object-fit: cover;
+}
+
+#social-media {
+    height: 100%;
+    display: flex;
+}
+
+#social-media ul {
+    display: flex;
+    list-style-type: none;
+    padding: 0;
+    gap: 1.5rem;
+    /* Memberi jarak antar ikon */
+}
+
+#social-media li a {
+    text-decoration: none;
+    font-size: 1.5rem;
+    color: #2d3e50;
+}
+
+#social-media li a:hover {
+    color: #89b0d9;
+}
+
+.footer {
+    align-items: center;
+    justify-content: center;
+    display: flex;
+}
+
+.footer p {
+    font-size: 1rem;
+    font-weight: bold;
+    color: #2d3e50;
+}
+
+@media screen and (max-width: 768px) {
+    .navbar-container {
+        flex-direction: column;
+    }
+
+    .nav-list ul {
+        flex-wrap: wrap;
+        column-gap: 0.5rem;
+    }
+
+    main {
+        flex-direction: column;
+        gap: 2rem;
+        padding: 1rem 3rem;
+    }
+
+    .content {
+        order: 1;
+        text-align: center;
+    }
+
+    aside {
+        order: -1;
+        /* Angka minus membuat dia "antre" paling depan */
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .content-image img {
+        width: 100%;
+        max-width: 300px;
+        height: auto;
+    }
+
+    #social-media {
+        justify-content: center;
+    }
+
+}
